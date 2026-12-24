@@ -1,4 +1,5 @@
 ---
+import { existsSync } from 'node:fs';
 import Base from '../layouts/Base.astro';
 import Contact from './Contact.astro';
 import { content, isPlaceholder, type Lang } from '../content';
@@ -7,6 +8,8 @@ interface Props { lang: Lang }
 const t = content[Astro.props.lang];
 const faq = t.faq.items.filter((item) => !isPlaceholder(item.a));
 const reviews = t.reviews.items as { text: string; author: string }[];
+// zrzut pojawia się sam, gdy plik istnieje w public/img
+const projects = t.work.projects.map((p) => ({ ...p, image: p.image && existsSync(`public${p.image}`) ? p.image : '' }));
 const slug = (i: number) => `${t.lang === 'pl' ? 'projekt' : 'project'}-${i + 1}`;
 ---
 <Base t={t}>
@@ -76,13 +79,13 @@ const slug = (i: number) => `${t.lang === 'pl' ? 'projekt' : 'project'}-${i + 1}
       </div>
       <img class="flat-image" src="/img/city.webp" alt={t.work.alt} width="1200" height="750" loading="lazy" decoding="async" />
       <div class="wrap projects">
-        {t.work.projects.map((p, i) => (
+        {projects.map((p, i) => (
           <article class="project" id={slug(i)} data-stop data-project data-title={p.title} data-image={p.image || undefined}>
             <div class="project-text" data-cap>
               {p.image && <img src={p.image} alt="" width="1600" height="1000" loading="lazy" decoding="async" />}
               <h3>{p.title}</h3>
               <p>{p.text}</p>
-              {p.url && <a href={p.url} rel="noopener">{t.work.see}</a>}
+              {p.url && <a href={p.url} target="_blank" rel="noopener">{t.work.see}</a>}
             </div>
           </article>
         ))}

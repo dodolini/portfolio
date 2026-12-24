@@ -82,22 +82,22 @@
     "see": "Visit the site",
     "projects": [
       {
-        "title": "[Project 1]",
-        "text": "[Industry and result, e.g. a clinic website with online booking]",
-        "url": "",
-        "image": ""
+        "title": "NeumyBeats",
+        "text": "A website for a music producer from Gdynia, Poland. Beat catalogue, studio gallery and contact form, in Polish and English.",
+        "url": "https://www.neumybeats.com/",
+        "image": "/img/neumybeats.png"
       },
       {
-        "title": "[Project 2]",
-        "text": "[Industry and result, e.g. an online shop with payments and an order panel]",
-        "url": "",
-        "image": ""
+        "title": "MaxiECU",
+        "text": "A website for a maker of car diagnostic interfaces. Products, software updates and support in three languages.",
+        "url": "https://maxiecu.com/",
+        "image": "/img/maxiecu.png"
       },
       {
-        "title": "[Project 3]",
-        "text": "[Industry and result, e.g. a company website in two languages]",
-        "url": "",
-        "image": ""
+        "title": "mCarBook",
+        "text": "A community for drivers and mechanics. Questions, guides, clubs, events and a virtual garage in one place.",
+        "url": "https://mcarbook.com/",
+        "image": "/img/mcarbook.png"
       }
     ]
   },

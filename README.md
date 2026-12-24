@@ -22,7 +22,7 @@ Wymaga Node 22.23.4 lub nowszego.
 | Formularz | `src/components/Contact.astro` |
 | Scena 3D | `src/scene/` |
 
-- **Projekt:** wrzuć zrzut do `public/img/` (najlepiej WebP 1600×1000) i wpisz `"image": "/img/nazwa.webp"` oraz `"url"`. Obraz pojawi się na ekranie 3D i w wersji bez 3D.
+- **Projekt:** nazwa, opis i `url` są w plikach JSON. Zrzuty ekranu zrobisz poleceniem `npm run shots` albo wrzucisz ręcznie do `public/img/` pod nazwą z pola `image` (najlepiej 1600×1000). Dopóki pliku nie ma, ekran w mieście pokazuje ilustrację.
 - **Opinia:** dodaj `{ "text": "...", "author": "Imię, firma" }` do `reviews.items`. Dopóki lista jest pusta, sekcja się nie pokazuje.
 - **Tekst w `[nawiasie]`** to miejsce do uzupełnienia. Pytanie z nawiasem w odpowiedzi jest ukryte.
 

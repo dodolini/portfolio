@@ -82,22 +82,22 @@
     "see": "Zobacz stronę",
     "projects": [
       {
-        "title": "[Projekt 1]",
-        "text": "[Branża i efekt, np. strona gabinetu z rezerwacją wizyt online]",
-        "url": "",
-        "image": ""
+        "title": "NeumyBeats",
+        "text": "Strona producenta muzycznego z Gdyni. Katalog beatów, galeria studia i formularz kontaktowy, po polsku i angielsku.",
+        "url": "https://www.neumybeats.com/",
+        "image": "/img/neumybeats.png"
       },
       {
-        "title": "[Projekt 2]",
-        "text": "[Branża i efekt, np. sklep internetowy z płatnościami i panelem zamówień]",
-        "url": "",
-        "image": ""
+        "title": "MaxiECU",
+        "text": "Strona producenta interfejsów do diagnostyki samochodów. Oferta, aktualizacje programu i pomoc w trzech językach.",
+        "url": "https://maxiecu.com/pl/",
+        "image": "/img/maxiecu.png"
       },
       {
-        "title": "[Projekt 3]",
-        "text": "[Branża i efekt, np. strona firmowa w dwóch językach]",
-        "url": "",
-        "image": ""
+        "title": "mCarBook",
+        "text": "Społeczność kierowców i mechaników. Pytania, poradniki, kluby, wydarzenia i wirtualny garaż w jednym miejscu.",
+        "url": "https://mcarbook.com/",
+        "image": "/img/mcarbook.png"
       }
     ]
   },
