@@ -1,0 +1,143 @@
+---
+import Base from '../layouts/Base.astro';
+import Contact from './Contact.astro';
+import { content, isPlaceholder, type Lang } from '../content';
+
+interface Props { lang: Lang }
+const t = content[Astro.props.lang];
+const faq = t.faq.items.filter((item) => !isPlaceholder(item.a));
+const reviews = t.reviews.items as { text: string; author: string }[];
+const slug = (i: number) => `${t.lang === 'pl' ? 'projekt' : 'project'}-${i + 1}`;
+---
+<Base t={t}>
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <main id="top" data-root data-lang={t.lang}>
+    <div class="story" data-story>
+      <div class="stage" data-stage>
+        <picture>
+          <source media="(max-width: 899px), (max-aspect-ratio: 1/1)" srcset="/img/hero-phone.webp" width="780" height="1688" />
+          <img class="poster" src="/img/hero.webp" alt={t.hero.alt} width="1440" height="900" fetchpriority="low" decoding="async" />
+        </picture>
+      </div>
+
+      <section class="hero" data-hero data-stop>
+        <header class="wrap bar">
+          <a class="brand" href="#top"><strong>{t.name}</strong> <span>{t.role}</span></a>
+          <nav class="nav" aria-label={t.menu}>
+            {t.nav.map((l) => <a href={l.href}>{l.label}</a>)}
+            <a href={`#${t.ids.contact}`}>{t.contact}</a>
+          </nav>
+          <a class="lang" href={t.other.href} hreflang={t.other.lang} lang={t.other.lang} aria-label={`${t.other.label}, ${t.other.aria}`}>{t.other.label}</a>
+          <details class="menu">
+            <summary>{t.menu}</summary>
+            <nav aria-label={t.menu}>
+              {t.nav.map((l) => <a href={l.href}>{l.label}</a>)}
+              <a href={`#${t.ids.contact}`}>{t.contact}</a>
+            </nav>
+          </details>
+        </header>
+        <div class="wrap hero-copy" data-hero-copy>
+          <h1>{t.hero.title}</h1>
+          <div class="hero-side">
+            <p>{t.hero.lead}</p>
+            <a class="btn" href={`#${t.ids.contact}`}>{t.hero.cta}</a>
+            <p class="hint">{t.hero.hint}</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="layers" id={t.ids.layers} data-layers>
+        <nav class="rail" data-rail aria-label={t.layers.title}>
+          {t.layers.steps.map((s) => <a href={`#${s.id}`} aria-label={s.title}><i></i></a>)}
+        </nav>
+        <img class="flat-image" src="/img/layers.webp" alt={t.layers.alt} width="900" height="900" loading="lazy" decoding="async" />
+        <div class="wrap">
+          <div class="step" data-stop><div class="cap" data-cap>
+            <h2>{t.layers.title}</h2>
+            <p>{t.layers.text}</p>
+          </div></div>
+          {t.layers.steps.map((s, i) => (
+            <div class="step" id={s.id} data-stop><div class="cap" data-cap>
+              <h3>{s.title}</h3>
+              <p>{s.text}{i === 1 && t.layers.stack && ` ${t.layers.stackLabel} ${t.layers.stack}.`}</p>
+            </div></div>
+          ))}
+        </div>
+      </section>
+    </div>
+
+    <section class="city" id={t.ids.work} data-city>
+      <div class="stage" data-city-stage></div>
+      <div class="city-head" data-stop>
+        <div class="wrap">
+          <h2>{t.work.title}</h2>
+          <div class="picks">{t.work.projects.map((p, i) => <a href={`#${slug(i)}`}>{p.title}</a>)}</div>
+        </div>
+      </div>
+      <img class="flat-image" src="/img/city.webp" alt={t.work.alt} width="1200" height="750" loading="lazy" decoding="async" />
+      <div class="wrap projects">
+        {t.work.projects.map((p, i) => (
+          <article class="project" id={slug(i)} data-stop data-project data-title={p.title} data-image={p.image || undefined}>
+            <div class="project-text" data-cap>
+              {p.image && <img src={p.image} alt="" width="1600" height="1000" loading="lazy" decoding="async" />}
+              <h3>{p.title}</h3>
+              <p>{p.text}</p>
+              {p.url && <a href={p.url} rel="noopener">{t.work.see}</a>}
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="light" id={t.ids.about} data-stop>
+      <div class="wrap about">
+        <h2>{t.about.title}</h2>
+        <div>
+          {t.about.paragraphs.map((p) => <p>{p}</p>)}
+          {t.about.personal && <p>{t.about.personal}</p>}
+        </div>
+      </div>
+    </section>
+
+    {reviews.length > 0 && (
+      <section class="light" id={t.ids.reviews}>
+        <div class="wrap reviews">
+          <h2>{t.reviews.title}</h2>
+          <div class="pair">
+            {reviews.map((r) => <figure><blockquote>{r.text}</blockquote><figcaption>{r.author}</figcaption></figure>)}
+          </div>
+        </div>
+      </section>
+    )}
+
+    <section class="light" id={t.ids.pricing}>
+      <div class="wrap pricing">
+        <h2>{t.pricing.title}</h2>
+        <p class="muted">{t.pricing.text}</p>
+        <ul>
+          {t.pricing.items.map((p) => (
+            <li><div><h3>{p.name}</h3><p class="muted">{p.who}</p></div><p>{p.text}</p><p class="price">{p.price}</p></li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="dark" id={t.ids.faq}>
+      <div class="wrap faq">
+        <h2>{t.faq.title}</h2>
+        <div class="pair">
+          {faq.map((f) => <article><h3>{f.q}</h3><p>{f.a}</p></article>)}
+        </div>
+      </div>
+    </section>
+
+    <Contact t={t} />
+  </main>
+  <footer class="footer"><div class="wrap">
+    <span>{t.name}, {t.role.toLowerCase()}</span><span>{t.footer}</span><a href={`#${t.ids.contact}`}>{t.contact}</a>
+  </div></footer>
+
+  <script>
+    import '../scene/boot';
+  </script>
+</Base>

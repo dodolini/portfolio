@@ -1,0 +1,198 @@
+{
+  "lang": "en",
+  "title": "Websites and online shops for businesses | Dominik Neumann",
+  "description": "One-page websites from PLN 800, company websites from PLN 1,600 and online shops from PLN 3,000. Designed and coded by Dominik Neumann.",
+  "name": "Dominik Neumann",
+  "role": "Fullstack developer",
+  "nav": [
+    {
+      "href": "#what-i-do",
+      "label": "What I do"
+    },
+    {
+      "href": "#work",
+      "label": "Work"
+    },
+    {
+      "href": "#pricing",
+      "label": "Pricing"
+    },
+    {
+      "href": "#questions",
+      "label": "Questions"
+    }
+  ],
+  "ids": {
+    "layers": "what-i-do",
+    "work": "work",
+    "about": "about",
+    "reviews": "reviews",
+    "pricing": "pricing",
+    "faq": "questions",
+    "contact": "contact"
+  },
+  "contact": "Contact",
+  "menu": "Menu",
+  "other": {
+    "label": "PL",
+    "aria": "Wersja polska",
+    "href": "/",
+    "lang": "pl"
+  },
+  "skip": "Skip to content",
+  "hero": {
+    "title": "Websites and\u00a0shops for\u00a0your business.",
+    "lead": "I’m Dominik Neumann, a fullstack developer from Poland. I design and code company websites and online shops for clients in Poland and abroad.",
+    "cta": "Ask for a quote",
+    "hint": "Drag the page to turn it.",
+    "alt": "A website taken apart into four layers: interface, code, server and database"
+  },
+  "layers": {
+    "title": "One person for the whole website.",
+    "text": "Design, code, server and database. No need to hire a designer, a programmer and an admin separately.",
+    "alt": "A website taken apart into four layers: interface, code, server and database",
+    "stack": "",
+    "stackLabel": "I work with",
+    "steps": [
+      {
+        "id": "interface",
+        "title": "Interface",
+        "text": "A design that fits your business and is easy to use on a phone and a computer."
+      },
+      {
+        "id": "code",
+        "title": "Code",
+        "text": "A fast site that Google can read: proper headings, descriptions and company details."
+      },
+      {
+        "id": "server",
+        "title": "Server",
+        "text": "Domain, hosting, SSL certificate, forms and online payments. I set it all up and launch it."
+      },
+      {
+        "id": "database",
+        "title": "Database",
+        "text": "Content, products and orders in one panel. You change them yourself."
+      }
+    ]
+  },
+  "work": {
+    "title": "A city of my projects.",
+    "alt": "A small city at night with three screens showing projects by Dominik Neumann",
+    "see": "Visit the site",
+    "projects": [
+      {
+        "title": "[Project 1]",
+        "text": "[Industry and result, e.g. a clinic website with online booking]",
+        "url": "",
+        "image": ""
+      },
+      {
+        "title": "[Project 2]",
+        "text": "[Industry and result, e.g. an online shop with payments and an order panel]",
+        "url": "",
+        "image": ""
+      },
+      {
+        "title": "[Project 3]",
+        "text": "[Industry and result, e.g. a company website in two languages]",
+        "url": "",
+        "image": ""
+      }
+    ]
+  },
+  "about": {
+    "title": "Dominik Neumann, fullstack developer.",
+    "paragraphs": [
+      "I build websites and online shops for businesses. I’m based in Poland and work remotely, in English and Polish.",
+      "You talk directly to me, the person who designs and codes your website."
+    ],
+    "personal": ""
+  },
+  "reviews": {
+    "title": "What clients say.",
+    "items": []
+  },
+  "pricing": {
+    "title": "How much does a website cost?",
+    "text": "These are starting prices. You get the exact amount before work begins.",
+    "items": [
+      {
+        "name": "One-page website",
+        "who": "For services and new companies",
+        "text": "One page with your offer, reviews, a map and a contact form.",
+        "price": "from PLN\u00a0800",
+        "from": 800
+      },
+      {
+        "name": "Company website",
+        "who": "For companies with a wider offer",
+        "text": "Up to 6 pages, a panel to edit content yourself and basic SEO.",
+        "price": "from PLN\u00a01,600",
+        "from": 1600
+      },
+      {
+        "name": "Online shop",
+        "who": "For selling online",
+        "text": "Product catalogue, basket, payments, delivery and an order panel.",
+        "price": "from PLN\u00a03,000",
+        "from": 3000
+      }
+    ]
+  },
+  "faq": {
+    "title": "Questions before you order a website.",
+    "items": [
+      {
+        "q": "How much does a small business website cost?",
+        "a": "A one-page website starts at PLN\u00a0800 and a company website with several pages at PLN\u00a01,600. The price depends on the number of pages, the features and whether you have text and photos ready."
+      },
+      {
+        "q": "How much does an online shop cost?",
+        "a": "An online shop starts at PLN\u00a03,000. That includes the catalogue, basket, online payments, delivery and an order panel."
+      },
+      {
+        "q": "How long does it take to build a website?",
+        "a": "A one-page website usually takes [1–2 weeks], a company website [3–5 weeks] and a shop [5–8 weeks]. We agree the date before starting."
+      },
+      {
+        "q": "Do you work with clients outside Poland?",
+        "a": "Yes. I work remotely in English: we talk online and you follow the progress through a preview link."
+      },
+      {
+        "q": "Will my website show up in Google and ChatGPT?",
+        "a": "I build it so that search engines and AI assistants can read it. I don’t promise a specific position, because it also depends on competitors, content and reviews."
+      },
+      {
+        "q": "Will I own the website?",
+        "a": "Yes. Once it is paid for you get the code, and the domain and hosting are registered to you."
+      }
+    ]
+  },
+  "form": {
+    "title": "Tell me what website you need.",
+    "direct": "Or write straight to my inbox:",
+    "name": "Name",
+    "email": "E-mail",
+    "message": "What does your company do?",
+    "features": "What should the website have?",
+    "featuresHint": "Choose as many as you like.",
+    "options": [
+      "Contact form",
+      "Online payments",
+      "Booking calendar",
+      "Shop",
+      "Photo gallery",
+      "Blog or news",
+      "Map",
+      "Client login",
+      "Several languages",
+      "Not sure yet"
+    ],
+    "send": "Send enquiry",
+    "sent": "Opening your mail app with the message ready.",
+    "subject": "Website enquiry",
+    "missing": "The e-mail address is not set up yet."
+  },
+  "footer": "Websites and online shops for businesses"
+}

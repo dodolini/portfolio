@@ -1,0 +1,198 @@
+{
+  "lang": "pl",
+  "title": "Strony internetowe i sklepy dla firm | Dominik Neumann",
+  "description": "Strony wizytówki od 800 zł, strony firmowe od 1 600 zł, sklepy internetowe od 3 000 zł. Projektuje i programuje Dominik Neumann, fullstack developer.",
+  "name": "Dominik Neumann",
+  "role": "Fullstack developer",
+  "nav": [
+    {
+      "href": "#co-robie",
+      "label": "Co robię"
+    },
+    {
+      "href": "#projekty",
+      "label": "Projekty"
+    },
+    {
+      "href": "#cennik",
+      "label": "Cennik"
+    },
+    {
+      "href": "#pytania",
+      "label": "Pytania"
+    }
+  ],
+  "ids": {
+    "layers": "co-robie",
+    "work": "projekty",
+    "about": "o-mnie",
+    "reviews": "opinie",
+    "pricing": "cennik",
+    "faq": "pytania",
+    "contact": "kontakt"
+  },
+  "contact": "Kontakt",
+  "menu": "Menu",
+  "other": {
+    "label": "EN",
+    "aria": "English version",
+    "href": "/en/",
+    "lang": "en"
+  },
+  "skip": "Przejdź do treści",
+  "hero": {
+    "title": "Strony internetowe i\u00a0sklepy dla\u00a0firm.",
+    "lead": "Nazywam się Dominik Neumann i jestem fullstack developerem. Projektuję i programuję strony firmowe oraz sklepy internetowe dla klientów z całej Polski.",
+    "cta": "Zapytaj o wycenę",
+    "hint": "Przeciągnij stronę, żeby ją obrócić.",
+    "alt": "Strona internetowa rozłożona na cztery warstwy: interfejs, kod, serwer i baza danych"
+  },
+  "layers": {
+    "title": "Cała strona od jednej osoby.",
+    "text": "Projekt, kod, serwer i baza danych. Nie musisz szukać osobno grafika, programisty i administratora.",
+    "alt": "Strona internetowa rozłożona na cztery warstwy: interfejs, kod, serwer i baza danych",
+    "stack": "",
+    "stackLabel": "Pracuję w",
+    "steps": [
+      {
+        "id": "interfejs",
+        "title": "Interfejs",
+        "text": "Projekt strony dopasowany do Twojej firmy, wygodny na telefonie i na komputerze."
+      },
+      {
+        "id": "kod",
+        "title": "Kod",
+        "text": "Szybka strona, którą Google potrafi odczytać: poprawne nagłówki, opisy i dane firmy."
+      },
+      {
+        "id": "serwer",
+        "title": "Serwer",
+        "text": "Domena, hosting, certyfikat SSL, formularze i płatności online. Ustawiam wszystko i uruchamiam."
+      },
+      {
+        "id": "baza-danych",
+        "title": "Baza danych",
+        "text": "Treści, produkty i zamówienia w jednym panelu. Zmieniasz je samodzielnie."
+      }
+    ]
+  },
+  "work": {
+    "title": "Miasto moich projektów.",
+    "alt": "Małe nocne miasto z trzema ekranami, na których są projekty Dominika Neumanna",
+    "see": "Zobacz stronę",
+    "projects": [
+      {
+        "title": "[Projekt 1]",
+        "text": "[Branża i efekt, np. strona gabinetu z rezerwacją wizyt online]",
+        "url": "",
+        "image": ""
+      },
+      {
+        "title": "[Projekt 2]",
+        "text": "[Branża i efekt, np. sklep internetowy z płatnościami i panelem zamówień]",
+        "url": "",
+        "image": ""
+      },
+      {
+        "title": "[Projekt 3]",
+        "text": "[Branża i efekt, np. strona firmowa w dwóch językach]",
+        "url": "",
+        "image": ""
+      }
+    ]
+  },
+  "about": {
+    "title": "Dominik Neumann, fullstack developer.",
+    "paragraphs": [
+      "Robię strony internetowe i sklepy dla firm z całej Polski. Jestem z Trójmiasta, a z klientami pracuję zdalnie, po polsku i po angielsku.",
+      "Rozmawiasz bezpośrednio ze mną, czyli z osobą, która projektuje i pisze kod Twojej strony."
+    ],
+    "personal": ""
+  },
+  "reviews": {
+    "title": "Co mówią klienci.",
+    "items": []
+  },
+  "pricing": {
+    "title": "Ile kosztuje strona internetowa?",
+    "text": "To ceny początkowe. Dokładną kwotę poznasz przed rozpoczęciem prac.",
+    "items": [
+      {
+        "name": "Strona wizytówka",
+        "who": "Dla usług i nowych firm",
+        "text": "Jedna strona z ofertą, opiniami, mapą dojazdu i formularzem kontaktowym.",
+        "price": "od 800\u00a0zł",
+        "from": 800
+      },
+      {
+        "name": "Strona firmowa",
+        "who": "Dla firm z szerszą ofertą",
+        "text": "Do 6 podstron, panel do samodzielnej edycji i podstawowe SEO.",
+        "price": "od 1\u00a0600\u00a0zł",
+        "from": 1600
+      },
+      {
+        "name": "Sklep internetowy",
+        "who": "Dla sprzedających online",
+        "text": "Katalog produktów, koszyk, płatności, dostawy i panel zamówień.",
+        "price": "od 3\u00a0000\u00a0zł",
+        "from": 3000
+      }
+    ]
+  },
+  "faq": {
+    "title": "Pytania przed zleceniem strony.",
+    "items": [
+      {
+        "q": "Ile kosztuje strona internetowa dla małej firmy?",
+        "a": "Strona wizytówka kosztuje u mnie od 800\u00a0zł, a strona firmowa z podstronami od 1\u00a0600\u00a0zł. Na cenę wpływa liczba podstron, funkcje i to, czy masz gotowe teksty i zdjęcia."
+      },
+      {
+        "q": "Ile kosztuje sklep internetowy?",
+        "a": "Sklep internetowy zaczyna się od 3\u00a0000\u00a0zł. W tej cenie jest katalog, koszyk, płatności online, dostawy i panel zamówień."
+      },
+      {
+        "q": "Jak długo trwa zrobienie strony?",
+        "a": "Strona wizytówka zajmuje zwykle [1–2 tygodnie], strona firmowa [3–5 tygodni], a sklep [5–8 tygodni]. Termin ustalamy przed startem."
+      },
+      {
+        "q": "Czy pracujesz z klientami z całej Polski?",
+        "a": "Tak. Jestem z Trójmiasta, ale projekty prowadzę zdalnie: rozmawiamy online, a postępy oglądasz na bieżąco pod linkiem."
+      },
+      {
+        "q": "Czy moja strona będzie widoczna w Google i ChatGPT?",
+        "a": "Buduję ją tak, żeby wyszukiwarki i asystenci AI mogli ją odczytać. Konkretnej pozycji nie obiecuję, bo zależy też od konkurencji, treści i opinii o firmie."
+      },
+      {
+        "q": "Czy strona będzie moją własnością?",
+        "a": "Tak. Po rozliczeniu dostajesz kod strony, a domena i hosting są zarejestrowane na Ciebie."
+      }
+    ]
+  },
+  "form": {
+    "title": "Napisz, jakiej strony potrzebujesz.",
+    "direct": "Możesz też napisać prosto na maila:",
+    "name": "Imię",
+    "email": "E-mail",
+    "message": "Czym zajmuje się Twoja firma?",
+    "features": "Co ma być na stronie?",
+    "featuresHint": "Możesz wybrać kilka.",
+    "options": [
+      "Formularz kontaktowy",
+      "Płatności online",
+      "Kalendarz rezerwacji",
+      "Sklep",
+      "Galeria zdjęć",
+      "Blog lub aktualności",
+      "Mapa dojazdu",
+      "Logowanie klientów",
+      "Kilka języków",
+      "Jeszcze nie wiem"
+    ],
+    "send": "Wyślij zapytanie",
+    "sent": "Otwieram Twój program pocztowy z gotową wiadomością.",
+    "subject": "Zapytanie o stronę",
+    "missing": "Adres e-mail nie jest jeszcze ustawiony."
+  },
+  "footer": "Strony internetowe i sklepy dla firm z całej Polski"
+}

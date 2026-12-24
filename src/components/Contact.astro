@@ -1,0 +1,45 @@
+---
+import type { Content } from '../content';
+interface Props { t: Content }
+const { t } = Astro.props;
+const f = t.form;
+const email = import.meta.env.PUBLIC_CONTACT_EMAIL || '';
+---
+<section class="contact" id={t.ids.contact} data-field>
+  <div class="wrap">
+    <div class="contact-intro">
+      <h2>{f.title}</h2>
+      {email && <p>{f.direct}<br /><a href={`mailto:${email}`}>{email}</a></p>}
+    </div>
+    <form data-form data-to={email} data-subject={f.subject} data-sent={f.sent} data-missing={f.missing} data-features={f.features}>
+      <label>{f.name}<input name="name" autocomplete="name" required /></label>
+      <label>{f.email}<input name="email" type="email" autocomplete="email" required /></label>
+      <fieldset>
+        <legend>{f.features} <span>{f.featuresHint}</span></legend>
+        <div class="options">
+          {f.options.map((o) => <label><input type="checkbox" name="features" value={o} />{o}</label>)}
+        </div>
+      </fieldset>
+      <label>{f.message}<textarea name="message" rows="3" required></textarea></label>
+      <button class="btn dark-btn" type="submit">{f.send}</button>
+      <p role="status" data-status></p>
+    </form>
+  </div>
+</section>
+
+<script>
+  // Na razie formularz otwiera program pocztowy z gotową wiadomością.
+  // Wysyłkę z serwera podłączysz tutaj: zamień location.href na fetch().
+  const form = document.querySelector<HTMLFormElement>('[data-form]');
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const d = new FormData(form);
+    const s = form.dataset;
+    const status = form.querySelector('[data-status]')!;
+    if (!s.to) { status.textContent = s.missing!; return; }
+    const picked = d.getAll('features').join(', ');
+    const body = [picked && `${s.features} ${picked}`, d.get('message'), `${d.get('name')}\n${d.get('email')}`].filter(Boolean).join('\n\n');
+    location.href = `mailto:${s.to}?subject=${encodeURIComponent(s.subject!)}&body=${encodeURIComponent(body)}`;
+    status.textContent = s.sent!;
+  });
+</script>

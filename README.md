@@ -1,0 +1,36 @@
+# Portfolio: Dominik Neumann
+
+Strona w Astro 7 z jedną sceną three.js. Cała treść jest w gotowym HTML, a 3D doczytuje się po niej.
+
+## Start
+```
+npm install
+cp .env.example .env     # wpisz domenę i e-mail
+npm run dev              # http://localhost:4321
+npm run build            # wypisuje też, co zostało do uzupełnienia
+npm run preview
+```
+Wymaga Node 22.23.4 lub nowszego.
+
+## Gdzie co jest
+| Co | Plik |
+|---|---|
+| Teksty, ceny, projekty, opinie | `src/content/pl.json`, `src/content/en.json` |
+| Domena, e-mail, GitHub, LinkedIn | `.env` |
+| Tytuły i dane dla wyszukiwarek | `src/layouts/Base.astro` |
+| Układ strony i style | `src/components/Home.astro`, `src/styles/global.css` |
+| Formularz | `src/components/Contact.astro` |
+| Scena 3D | `src/scene/` |
+
+- **Projekt:** wrzuć zrzut do `public/img/` (najlepiej WebP 1600×1000) i wpisz `"image": "/img/nazwa.webp"` oraz `"url"`. Obraz pojawi się na ekranie 3D i w wersji bez 3D.
+- **Opinia:** dodaj `{ "text": "...", "author": "Imię, firma" }` do `reviews.items`. Dopóki lista jest pusta, sekcja się nie pokazuje.
+- **Tekst w `[nawiasie]`** to miejsce do uzupełnienia. Pytanie z nawiasem w odpowiedzi jest ukryte.
+
+## Publikacja na Cloudflare
+Polecenie budowania `npm run build`, katalog `dist`. W zmiennych projektu ustaw `SITE_URL` i `PUBLIC_CONTACT_EMAIL`. Po podpięciu domeny sprawdź w ustawieniach botów, czy roboty wyszukiwarek (Search) są dozwolone.
+
+## Scena 3D
+- `quality.js` wybiera jakość według urządzenia, a potem obniża rozdzielczość i odświeżanie cieni, jeśli klatek jest za mało.
+- `kit.js` (`bake`) scala bryły w jedną siatkę, a nadruki w jeden atlas. Element, który ma się ruszać osobno, trzeba oznaczyć `dyn()`.
+- Dopisz `#debug` do adresu, żeby mieć `window.__scene` w konsoli: `__scene.gl.info`, `__scene.governor.level`.
+- Bez WebGL, bez JavaScriptu albo przy oszczędzaniu danych zostaje zwykła strona z obrazami z `public/img/`. Po zmianie wyglądu sceny zrób je od nowa.
