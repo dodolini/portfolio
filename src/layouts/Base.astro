@@ -14,7 +14,7 @@ const graph = {
   '@context': 'https://schema.org',
   '@graph': [
     { '@type': 'WebSite', '@id': abs('/#website'), url: abs('/'), name: t.name, inLanguage: ['pl', 'en'], publisher: { '@id': abs('/#dominik') } },
-    { '@type': 'Person', '@id': abs('/#dominik'), name: t.name, jobTitle: t.role, url: abs('/'), ...(sameAs.length && { sameAs }) },
+    { '@type': 'Person', '@id': abs('/#dominik'), name: t.name, jobTitle: t.role, url: abs('/'), ...(t.layers.stack && { knowsAbout: t.layers.stack.split(/, | i | and /) }), ...(sameAs.length && { sameAs }) },
     {
       '@type': 'ProfessionalService', '@id': abs('/#service'), name: t.name, url, description: t.description, image: abs('/img/og.jpg'),
       founder: { '@id': abs('/#dominik') }, ...(email && { email }), knowsLanguage: ['pl', 'en'],

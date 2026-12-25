@@ -11,35 +11,43 @@ const email = import.meta.env.PUBLIC_CONTACT_EMAIL || '';
       <h2>{f.title}</h2>
       {email && <p>{f.direct}<br /><a href={`mailto:${email}`}>{email}</a></p>}
     </div>
-    <form data-form data-to={email} data-subject={f.subject} data-sent={f.sent} data-missing={f.missing} data-features={f.features}>
-      <label>{f.name}<input name="name" autocomplete="name" required /></label>
-      <label>{f.email}<input name="email" type="email" autocomplete="email" required /></label>
+    <form data-form method="post" action="/api/contact" data-mail={email} data-sending={f.sending} data-sent={f.sent} data-failed={f.failed} data-failed-mail={f.failedMail}>
+      <input type="hidden" name="lang" value={t.lang} />
+      <div class="trap" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off" /></label></div>
+      <label>{f.name}<input name="name" autocomplete="name" maxlength="100" required /></label>
+      <label>{f.email}<input name="email" type="email" autocomplete="email" maxlength="200" required /></label>
       <fieldset>
         <legend>{f.features} <span>{f.featuresHint}</span></legend>
         <div class="options">
           {f.options.map((o) => <label><input type="checkbox" name="features" value={o} />{o}</label>)}
         </div>
       </fieldset>
-      <label>{f.message}<textarea name="message" rows="3" required></textarea></label>
+      <label>{f.message}<textarea name="message" rows="3" maxlength="5000" required></textarea></label>
       <button class="btn dark-btn" type="submit">{f.send}</button>
+      <p class="privacy">{f.privacy}</p>
       <p role="status" data-status></p>
     </form>
   </div>
 </section>
 
 <script>
-  // Na razie formularz otwiera program pocztowy z gotową wiadomością.
-  // Wysyłkę z serwera podłączysz tutaj: zamień location.href na fetch().
+  // Wysyła formularz do functions/api/contact.js. Bez JavaScriptu zadziała zwykłe wysłanie formularza.
   const form = document.querySelector<HTMLFormElement>('[data-form]');
-  form?.addEventListener('submit', (event) => {
+  form?.addEventListener('submit', async (event) => {
     event.preventDefault();
-    const d = new FormData(form);
-    const s = form.dataset;
-    const status = form.querySelector('[data-status]')!;
-    if (!s.to) { status.textContent = s.missing!; return; }
-    const picked = d.getAll('features').join(', ');
-    const body = [picked && `${s.features} ${picked}`, d.get('message'), `${d.get('name')}\n${d.get('email')}`].filter(Boolean).join('\n\n');
-    location.href = `mailto:${s.to}?subject=${encodeURIComponent(s.subject!)}&body=${encodeURIComponent(body)}`;
-    status.textContent = s.sent!;
+    const s = form.dataset, status = form.querySelector<HTMLElement>('[data-status]')!, button = form.querySelector('button')!;
+    if (button.disabled) return;
+    button.disabled = true;
+    status.textContent = s.sending!;
+    try {
+      const response = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+      if (!response.ok) throw new Error(String(response.status));
+      form.reset();
+      status.textContent = s.sent!;
+    } catch {
+      // treść zostaje w polach, żeby nic nie przepadło
+      status.textContent = s.mail ? `${s.failedMail} ` : s.failed!;
+      if (s.mail) { const a = document.createElement('a'); a.href = `mailto:${s.mail}`; a.textContent = s.mail; status.append(a); }
+    } finally { button.disabled = false; }
   });
 </script>

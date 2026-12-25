@@ -51,7 +51,7 @@
     "title": "Cała strona od jednej osoby.",
     "text": "Projekt, kod, serwer i baza danych. Nie musisz szukać osobno grafika, programisty i administratora.",
     "alt": "Strona internetowa rozłożona na cztery warstwy: interfejs, kod, serwer i baza danych",
-    "stack": "",
+    "stack": "React, Next.js i Django",
     "stackLabel": "Pracuję w",
     "steps": [
       {
@@ -83,19 +83,19 @@
     "projects": [
       {
         "title": "NeumyBeats",
-        "text": "Strona producenta muzycznego z Gdyni. Katalog beatów, galeria studia i formularz kontaktowy, po polsku i angielsku.",
+        "text": "Strona producenta muzycznego z Gdyni. Katalog beatów, galeria studia i formularz kontaktowy, po polsku i angielsku. Zaprojektowałem i zaprogramowałem całość.",
         "url": "https://www.neumybeats.com/",
         "image": "/img/neumybeats.png"
       },
       {
         "title": "MaxiECU",
-        "text": "Strona producenta interfejsów do diagnostyki samochodów. Oferta, aktualizacje programu i pomoc w trzech językach.",
+        "text": "Strona producenta interfejsów do diagnostyki samochodów. Oferta, aktualizacje programu i pomoc w trzech językach. Zaprojektowałem i zaprogramowałem całość.",
         "url": "https://maxiecu.com/pl/",
         "image": "/img/maxiecu.png"
       },
       {
         "title": "mCarBook",
-        "text": "Społeczność kierowców i mechaników. Pytania, poradniki, kluby, wydarzenia i wirtualny garaż w jednym miejscu.",
+        "text": "Społeczność kierowców i mechaników. Pytania, poradniki, kluby, wydarzenia i wirtualny garaż w jednym miejscu. Zaprojektowałem i zaprogramowałem całość.",
         "url": "https://mcarbook.com/",
         "image": "/img/mcarbook.png"
       }
@@ -190,9 +190,11 @@
       "Jeszcze nie wiem"
     ],
     "send": "Wyślij zapytanie",
-    "sent": "Otwieram Twój program pocztowy z gotową wiadomością.",
-    "subject": "Zapytanie o stronę",
-    "missing": "Adres e-mail nie jest jeszcze ustawiony."
+    "sent": "Dzięki, wiadomość dotarła. Odpowiem na podany adres.",
+    "sending": "Wysyłam…",
+    "failed": "Nie udało się wysłać wiadomości. Spróbuj ponownie za chwilę.",
+    "failedMail": "Nie udało się wysłać wiadomości. Napisz na",
+    "privacy": "Dane z formularza wykorzystam tylko do odpowiedzi na Twoje zapytanie."
   },
   "footer": "Strony internetowe i sklepy dla firm z całej Polski"
 }

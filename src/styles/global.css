@@ -117,6 +117,9 @@ legend span{font-weight:500;color:var(--muted)}
 .options input{width:18px;height:18px;margin:0;accent-color:var(--ink)}
 .options label:has(:checked){background:var(--yellow);border-color:var(--ink)}
 [data-status]{min-height:1.5em;font-weight:650}
+.trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.privacy{font-size:15px;color:var(--muted)}
+.btn:disabled{opacity:.6;cursor:default}
 .footer{background:var(--ink);color:#f3f5f5;font-size:16px}
 .footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;padding-block:20px max(20px,env(safe-area-inset-bottom))}
 .footer a{display:inline-flex;align-items:center;min-height:32px}

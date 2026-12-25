@@ -51,7 +51,7 @@
     "title": "One person for the whole website.",
     "text": "Design, code, server and database. No need to hire a designer, a programmer and an admin separately.",
     "alt": "A website taken apart into four layers: interface, code, server and database",
-    "stack": "",
+    "stack": "React, Next.js and Django",
     "stackLabel": "I work with",
     "steps": [
       {
@@ -83,19 +83,19 @@
     "projects": [
       {
         "title": "NeumyBeats",
-        "text": "A website for a music producer from Gdynia, Poland. Beat catalogue, studio gallery and contact form, in Polish and English.",
+        "text": "A website for a music producer from Gdynia, Poland. Beat catalogue, studio gallery and contact form, in Polish and English. I designed and built all of it.",
         "url": "https://www.neumybeats.com/",
         "image": "/img/neumybeats.png"
       },
       {
         "title": "MaxiECU",
-        "text": "A website for a maker of car diagnostic interfaces. Products, software updates and support in three languages.",
+        "text": "A website for a maker of car diagnostic interfaces. Products, software updates and support in three languages. I designed and built all of it.",
         "url": "https://maxiecu.com/",
         "image": "/img/maxiecu.png"
       },
       {
         "title": "mCarBook",
-        "text": "A community for drivers and mechanics. Questions, guides, clubs, events and a virtual garage in one place.",
+        "text": "A community for drivers and mechanics. Questions, guides, clubs, events and a virtual garage in one place. I designed and built all of it.",
         "url": "https://mcarbook.com/",
         "image": "/img/mcarbook.png"
       }
@@ -190,9 +190,11 @@
       "Not sure yet"
     ],
     "send": "Send enquiry",
-    "sent": "Opening your mail app with the message ready.",
-    "subject": "Website enquiry",
-    "missing": "The e-mail address is not set up yet."
+    "sent": "Thanks, your message has arrived. I’ll reply to the address you gave.",
+    "sending": "Sending…",
+    "failed": "Your message could not be sent. Please try again in a moment.",
+    "failedMail": "Your message could not be sent. Please write to",
+    "privacy": "I will use the details from this form only to reply to your enquiry."
   },
   "footer": "Websites and online shops for businesses"
 }
