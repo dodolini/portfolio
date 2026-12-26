@@ -1,8 +1,8 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-// Podmień na swoją domenę albo ustaw zmienną SITE_URL przy budowaniu.
-const site = process.env.SITE_URL || 'https://twoja-domena.pl';
+// Kolejno: własny adres z SITE_URL, adres nadany przez Netlify, adres zastępczy.
+const site = process.env.SITE_URL || (process.env.NETLIFY && process.env.URL) || 'https://twoja-domena.pl';
 
 export default defineConfig({
   site,

@@ -26,23 +26,22 @@ Wymaga Node 22.23.4 lub nowszego.
 - **Opinia:** dodaj `{ "text": "...", "author": "Imię, firma" }` do `reviews.items`. Dopóki lista jest pusta, sekcja się nie pokazuje.
 - **Tekst w `[nawiasie]`** to miejsce do uzupełnienia. Pytanie z nawiasem w odpowiedzi jest ukryte.
 
-## Publikacja na Cloudflare Pages
-Polecenie budowania `npm run build`, katalog `dist`. Zmienne projektu:
+## Publikacja na Netlify
+Ustawienia budowania są w `netlify.toml`, adres strony Netlify podaje samo. W panelu dodaj tylko zmienne:
 
 | Zmienna | Wartość |
 |---|---|
-| `NODE_VERSION` | `22.23.4` |
-| `SITE_URL` | adres strony z `https://`, bez ukośnika na końcu |
-| `RESEND_API_KEY` | klucz z resend.com, dodany jako **tajny** |
+| `RESEND_API_KEY` | klucz z resend.com, oznaczony jako tajny |
 | `CONTACT_TO` | adres, na który mają przychodzić zapytania |
 | `CONTACT_FROM` | dopiero po dodaniu domeny w Resend, np. `Portfolio <kontakt@twoja-domena.pl>` |
 | `PUBLIC_CONTACT_EMAIL` | opcjonalnie: adres widoczny na stronie |
 
-Bez własnej domeny Resend wysyła tylko na adres, na który założysz tam konto, więc `CONTACT_TO` musi być tym samym adresem. Po zmianie zmiennych uruchom wdrożenie jeszcze raz.
+- Bez własnej domeny Resend wysyła tylko na adres, na który założysz tam konto, więc `CONTACT_TO` musi być tym samym adresem.
+- Po zmianie zmiennych uruchom wdrożenie jeszcze raz.
+- Darmowy plan starcza na około 20 publikacji w miesiącu. Wprowadzaj zmiany paczkami, a nie po jednym `git push` na poprawkę.
+- Klucza nigdy nie wpisuj do kodu. W `npm run dev` wysyłka nie działa.
 
-Klucza nigdy nie wpisuj do kodu. `npm run dev` nie uruchamia wysyłki. Żeby sprawdzić ją lokalnie, wpisz zmienne do pliku `.dev.vars` i uruchom `npm run build`, a potem `npx wrangler pages dev dist`.
-
-Po podpięciu domeny sprawdź w ustawieniach botów, czy roboty wyszukiwarek (Search) są dozwolone.
+Repozytorium zadziała też na Cloudflare Pages (`npm run build`, katalog `dist`). Trzeba tam ręcznie dodać `NODE_VERSION` i `SITE_URL`.
 
 ## Scena 3D
 - `quality.js` wybiera jakość według urządzenia, a potem obniża rozdzielczość i odświeżanie cieni, jeśli klatek jest za mało.

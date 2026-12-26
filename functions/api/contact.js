@@ -1,5 +1,5 @@
-// Funkcja Cloudflare Pages: odbiera formularz i wysyła maila przez Resend.
-// Zmienne w panelu Cloudflare: RESEND_API_KEY (tajna), CONTACT_TO, opcjonalnie CONTACT_FROM.
+// Odbiera formularz i wysyła maila przez Resend. Działa na Cloudflare Pages, a przez netlify/functions/contact.js także na Netlify.
+// Zmienne w panelu hostingu: RESEND_API_KEY (tajna), CONTACT_TO, opcjonalnie CONTACT_FROM.
 const LIMITS = { name: 100, email: 200, message: 5000 };
 const COPY = {
   pl: { ok: 'Dzięki, wiadomość wysłana.', bad: 'Sprawdź, czy wszystkie pola są wypełnione poprawnie.', fail: 'Nie udało się wysłać wiadomości. Spróbuj ponownie za chwilę.' },
@@ -17,7 +17,7 @@ export async function onRequestPost({ request, env }) {
 
   // tylko z tej samej strony
   const origin = request.headers.get('Origin');
-  if (origin && origin !== new URL(request.url).origin) return reply(403, 'fail');
+  if (origin && URL.canParse(origin) && new URL(origin).host !== new URL(request.url).host || origin === 'null') return reply(403, 'fail');
   if (Number(request.headers.get('Content-Length') || 0) > 50_000) return reply(413, 'bad');
 
   let form;
