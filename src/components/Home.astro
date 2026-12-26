@@ -15,6 +15,23 @@ const slug = (i: number) => `${t.lang === 'pl' ? 'projekt' : 'project'}-${i + 1}
 <Base t={t}>
   <canvas id="scene" aria-hidden="true"></canvas>
   <main id="top" data-root data-lang={t.lang}>
+    <header class="bar" data-bar>
+      <div class="wrap bar-in">
+        <a class="brand" href="#top"><strong>{t.name}</strong> <span>{t.role}</span></a>
+        <nav class="nav" aria-label={t.menu} data-nav>
+          {t.nav.map((l) => <a href={l.href}>{l.label}</a>)}
+          <a class="nav-cta" href={`#${t.ids.contact}`}>{t.contact}</a>
+        </nav>
+        <a class="lang" href={t.other.href} hreflang={t.other.lang} lang={t.other.lang} aria-label={`${t.other.label}, ${t.other.aria}`}>{t.other.label}</a>
+        <details class="menu">
+          <summary>{t.menu}</summary>
+          <nav aria-label={t.menu} data-nav>
+            {t.nav.map((l) => <a href={l.href}>{l.label}</a>)}
+            <a href={`#${t.ids.contact}`}>{t.contact}</a>
+          </nav>
+        </details>
+      </div>
+    </header>
     <div class="story" data-story>
       <div class="stage" data-stage>
         <picture>
@@ -24,21 +41,6 @@ const slug = (i: number) => `${t.lang === 'pl' ? 'projekt' : 'project'}-${i + 1}
       </div>
 
       <section class="hero" data-hero data-stop>
-        <header class="wrap bar">
-          <a class="brand" href="#top"><strong>{t.name}</strong> <span>{t.role}</span></a>
-          <nav class="nav" aria-label={t.menu}>
-            {t.nav.map((l) => <a href={l.href}>{l.label}</a>)}
-            <a href={`#${t.ids.contact}`}>{t.contact}</a>
-          </nav>
-          <a class="lang" href={t.other.href} hreflang={t.other.lang} lang={t.other.lang} aria-label={`${t.other.label}, ${t.other.aria}`}>{t.other.label}</a>
-          <details class="menu">
-            <summary>{t.menu}</summary>
-            <nav aria-label={t.menu}>
-              {t.nav.map((l) => <a href={l.href}>{l.label}</a>)}
-              <a href={`#${t.ids.contact}`}>{t.contact}</a>
-            </nav>
-          </details>
-        </header>
         <div class="wrap hero-copy" data-hero-copy>
           <h1>{t.hero.title}</h1>
           <div class="hero-side">
@@ -141,6 +143,7 @@ const slug = (i: number) => `${t.lang === 'pl' ? 'projekt' : 'project'}-${i + 1}
   </div></footer>
 
   <script>
+    import '../scripts/bar';
     import '../scene/boot';
   </script>
 </Base>

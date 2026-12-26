@@ -18,7 +18,4 @@ if (root) {
     const start = () => idle(() => import('./main.js').then((m) => m.mount(root)).catch((error) => { console.error(error); html.classList.add('flat'); }));
     if (document.readyState === 'complete') start(); else addEventListener('load', start, { once: true });
   } else html.classList.add('flat');
-  // menu na telefonie zamyka się po wyborze
-  const menu = root.querySelector<HTMLDetailsElement>('.menu');
-  menu?.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) menu.open = false; });
 }
